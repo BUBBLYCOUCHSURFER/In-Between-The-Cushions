@@ -1,4 +1,6 @@
-# Noodles
+# In-Between The Cushions
+
+> **Repository name vs. product name.** This repository is called *In-Between The Cushions*. The product it contains is still branded **Noodles** throughout the UI — the rename was a repository-level change only, and no page copy, asset path or script was altered.
 
 A 12-page short-form video platform demo — vertical scroll-snap feed, autoplaying clips, **For You** / **Following** sections, a client-side upload flow, and a creator earnings dashboard.
 
@@ -13,12 +15,25 @@ Dark theme, acid-lime accent, sticky bottom navigation on mobile and a sidebar o
 Requires **Node.js 18+**. No dependencies to install.
 
 ```bash
-git clone https://github.com/BUBBLYCOUCHSURFER/noodles.git
-cd noodles
+git clone https://github.com/BUBBLYCOUCHSURFER/In-Between-The-Cushions.git
+cd In-Between-The-Cushions
 npm start
 ```
 
 Then open **http://localhost:3000**.
+
+### Live site
+
+GitHub Pages serves the repository root:
+
+**https://bubblycouchsurfer.github.io/In-Between-The-Cushions/**
+
+Every page is reachable from there — for example
+[`/feed.html`](https://bubblycouchsurfer.github.io/In-Between-The-Cushions/feed.html).
+
+Because Pages serves from a **subpath** (`/In-Between-The-Cushions/`), every link and asset
+reference in this repo is **relative**. A root-relative path such as `/feed.html` would work on
+localhost and 404 in production — `scripts/check-site.mjs` fails the build if one is introduced.
 
 To use a different port:
 
@@ -77,6 +92,11 @@ Any static host works too (GitHub Pages, Netlify, Vercel, nginx). Just serve the
 ├── app.js                  # all behaviour — feed, upload, dashboard, nav
 ├── serve.mjs               # zero-dependency static server
 ├── fetch-media.mjs         # re-downloads the sample clips if they go missing
+├── scripts/
+│   └── check-site.mjs      # HTML lint + internal/external link checker
+├── .github/workflows/
+│   └── ci.yml              # CI: lint, link check, serve-and-fetch every page
+├── .nojekyll               # tells Pages to serve files as-is
 ├── package.json
 ├── videos/                 # 8 sample clips (720×1280) + poster frames
 └── images/                 # creator avatars
@@ -101,6 +121,27 @@ There is no build step. `styles.css` and `app.js` are plain files loaded directl
 **Design tokens.** Colours, spacing and radii are CSS custom properties at the top of `styles.css` — change `--accent` to re-skin the whole site.
 
 ---
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on every push and pull request to `main`:
+
+1. **`node scripts/check-site.mjs`** — HTML lint and internal link check.
+   Verifies doctype, `lang`, charset, viewport, `<title>`, balanced tags, unique ids,
+   `alt` text on every image, in-page anchors, and that every `href`/`src`/`poster`
+   resolves to a real file. Rejects root-relative paths (they break on the Pages subpath).
+2. **`node scripts/check-site.mjs --external`** — HEAD-checks the Google Fonts links.
+   A 404/410 fails; a timeout or 5xx only warns, so network flakiness cannot redden a build.
+3. **Serve-and-fetch** — boots `serve.mjs`, then asserts all 12 pages, `styles.css`,
+   `app.js`, a sample clip and an avatar return `200`, and that a `Range` request on a
+   video returns `206` (video seeking depends on it).
+
+Run the same checks locally:
+
+```bash
+npm run check          # lint + internal links
+npm run check:links    # also check external links
+```
 
 ## Notes on the demo
 

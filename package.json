@@ -1,8 +1,8 @@
 {
-  "name": "noodles",
-  "version": "1.0.0",
+  "name": "in-between-the-cushions",
+  "version": "1.1.0",
   "private": true,
-  "description": "Noodles — a 12-page short-form video platform demo. Vertical scroll-snap feed, For You / Following, client-side uploads, creator earnings dashboard.",
+  "description": "In-Between The Cushions — a 12-page short-form video platform demo (product branded Noodles). Vertical scroll-snap feed, For You / Following, client-side uploads, creator earnings dashboard.",
   "keywords": [
     "short-form-video",
     "demo",
@@ -13,7 +13,9 @@
   "scripts": {
     "setup": "node fetch-media.mjs",
     "start": "node serve.mjs",
-    "dev": "node serve.mjs"
+    "dev": "node serve.mjs",
+    "check": "node scripts/check-site.mjs",
+    "check:links": "node scripts/check-site.mjs --external"
   },
   "engines": {
     "node": ">=18"

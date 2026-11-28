@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-links:
+    name: Lint HTML & check links
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Lint HTML and check internal links
+        run: node scripts/check-site.mjs
+
+      - name: Check external links
+        # Network flakiness should not fail a build; a real 404/410 still will.
+        run: node scripts/check-site.mjs --external
+
+      - name: Verify the server starts and serves every page
+        run: |
+          node serve.mjs &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            curl -fsS -o /dev/null http://localhost:3000/index.html && break
+            sleep 1
+          done
+          fail=0
+          for page in *.html; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:3000/$page")
+            if [ "$code" != "200" ]; then
+              echo "::error file=$page::HTTP $code"
+              fail=1
+            else
+              echo "ok  $page"
+            fi
+          done
+          for asset in styles.css app.js videos/v1.mp4 images/you.jpg; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:3000/$asset")
+            if [ "$code" != "200" ]; then
+              echo "::error file=$asset::HTTP $code"
+              fail=1
+            else
+              echo "ok  $asset"
+            fi
+          done
+          # Range support keeps video seeking working.
+          range=$(curl -s -o /dev/null -w '%{http_code}' -H 'Range: bytes=0-1023' http://localhost:3000/videos/v1.mp4)
+          if [ "$range" != "206" ]; then
+            echo "::error::Range request returned $range, expected 206"
+            fail=1
+          else
+            echo "ok  range request → 206"
+          fi
+          exit $fail

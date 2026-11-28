@@ -65,6 +65,16 @@ const BALANCED = [
 const localRefs = new Map(); // file -> [{ref, attr}]
 const externalRefs = new Set();
 
+/** True for "https://host" or "https://host/" with no path — a preconnect target. */
+function isBareOrigin(url) {
+  try {
+    const u = new URL(url);
+    return (u.pathname === "/" || u.pathname === "") && !u.search && !u.hash;
+  } catch {
+    return false;
+  }
+}
+
 for (const file of htmlFiles) {
   const name = rel(file);
   const src = readFileSync(file, "utf8");
@@ -111,7 +121,9 @@ for (const file of htmlFiles) {
   for (const { attr, ref } of refs) {
     if (!ref) continue;
     if (/^(https?:)?\/\//i.test(ref)) {
-      if (/^https?:\/\//i.test(ref)) externalRefs.add(ref);
+      // A bare origin (https://fonts.gstatic.com) is a preconnect / dns-prefetch
+      // target, not a navigable link — those legitimately answer 404 at "/".
+      if (/^https?:\/\//i.test(ref) && !isBareOrigin(ref)) externalRefs.add(ref);
       continue;
     }
     if (/^(mailto:|tel:|data:|javascript:|blob:)/i.test(ref)) continue;

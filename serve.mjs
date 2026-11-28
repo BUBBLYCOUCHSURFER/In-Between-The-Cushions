@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Zero-dependency static server for the Noodles demo.
+ * Zero-dependency static server for the In-Between The Cushions demo.
  *
  *   npm start            -> http://localhost:3000
  *   PORT=8080 npm start  -> http://localhost:8080
@@ -99,7 +99,7 @@ const server = createServer((req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`\n  Noodles running at http://localhost:${PORT}\n`);
+  console.log(`\n  In-Between The Cushions running at http://localhost:${PORT}\n`);
   console.log("  Feed        /feed.html");
   console.log("  Upload      /upload.html");
   console.log("  Dashboard   /dashboard.html\n");

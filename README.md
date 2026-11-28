@@ -1,6 +1,6 @@
 # In-Between The Cushions
 
-> **Repository name vs. product name.** This repository is called *In-Between The Cushions*. The product it contains is still branded **Noodles** throughout the UI — the rename was a repository-level change only, and no page copy, asset path or script was altered.
+[![CI](https://github.com/BUBBLYCOUCHSURFER/In-Between-The-Cushions/actions/workflows/ci.yml/badge.svg)](https://github.com/BUBBLYCOUCHSURFER/In-Between-The-Cushions/actions/workflows/ci.yml)
 
 A 12-page short-form video platform demo — vertical scroll-snap feed, autoplaying clips, **For You** / **Following** sections, a client-side upload flow, and a creator earnings dashboard.
 
@@ -67,7 +67,7 @@ Any static host works too (GitHub Pages, Netlify, Vercel, nginx). Just serve the
 | `creator-program.html` | The Creator Program tiers and requirements |
 | `guidelines.html` | Community Guidelines |
 | `legal.html` | Terms of Service and Privacy (tabbed) |
-| `about.html` | About Noodles |
+| `about.html` | About In-Between The Cushions |
 | `contact.html` | Contact form (saves locally, no backend) |
 
 ---
@@ -110,7 +110,7 @@ There is no build step. `styles.css` and `app.js` are plain files loaded directl
 
 **Navigation.** `app.js` builds the sidebar and the mobile bottom nav from a single `NAV_ITEMS` / `SIDE_ITEMS` config, marking the active item from each page's `<body data-page="…">`. Add a page by adding one entry to those arrays.
 
-**The feed.** Each clip is a `<article class="reel">` inside a scroll-snap container. An `IntersectionObserver` at a 0.6 threshold plays the reel that is more than 60% visible and pauses the rest, so only one video ever runs. `feed.html?v=v3` deep-links to a specific clip.
+**The feed.** Each clip is an `<article class="reel">` inside a scroll-snap container. An `IntersectionObserver` at a 0.6 threshold plays the reel that is more than 60% visible and pauses the rest, so only one video ever runs. `feed.html?v=v3` deep-links to a specific clip.
 
 **For You vs Following.** `Following` filters the same video list down to creators in the `following` list in localStorage (plus your own uploads). Following someone from the feed rail updates it immediately.
 
@@ -142,6 +142,46 @@ Run the same checks locally:
 npm run check          # lint + internal links
 npm run check:links    # also check external links
 ```
+
+---
+
+## Custom domain
+
+The repository is **ready** for a custom domain but **no domain is configured yet** — there is
+deliberately no `CNAME` file, because a `CNAME` containing a domain that does not exist would
+break the Pages build.
+
+When you have a domain, the whole change is two steps:
+
+**1. Add the `CNAME` file.** Create a file named `CNAME` at the repository root containing
+exactly one line — your domain, no protocol, no trailing slash:
+
+```
+www.yourdomain.com
+```
+
+**2. Point DNS at GitHub Pages.** At your registrar:
+
+| Host | Type | Value |
+| --- | --- | --- |
+| `www` | `CNAME` | `bubblycouchsurfer.github.io` |
+| `@` (apex) | `A` | `185.199.108.153` |
+| `@` (apex) | `A` | `185.199.109.153` |
+| `@` (apex) | `A` | `185.199.110.153` |
+| `@` (apex) | `A` | `185.199.111.153` |
+
+If you use an apex domain (`yourdomain.com` rather than `www.yourdomain.com`), the four `A`
+records are what make it work; GitHub also publishes `AAAA` records for IPv6
+(`2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`).
+
+Then in **Settings → Pages**, set the custom domain and tick **Enforce HTTPS** once the
+certificate is issued (usually within an hour of DNS propagating).
+
+> **Note on the subpath.** With a custom domain the site is served from the domain root, not
+> `/In-Between-The-Cushions/`. Every link in this repo is already relative, so nothing breaks —
+> that is exactly why the checker rejects root-relative paths.
+
+---
 
 ## Notes on the demo
 

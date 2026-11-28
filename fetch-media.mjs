@@ -23,7 +23,7 @@ import { pipeline } from "node:stream/promises";
 
 const ROOT = resolve(fileURLToPath(new URL(".", import.meta.url)));
 const BASE =
-  process.env.NOODLES_MEDIA_BASE ||
+  process.env.CUSHIONS_MEDIA_BASE ||
   "https://static.teamily.ai/sites/fae5aa82-20ca-4013-a2e5-b4d2ec99425d/webpages/noodles";
 
 const CLIPS = [1, 2, 3, 4, 5, 6, 7, 8].flatMap((n) => [
@@ -62,7 +62,7 @@ async function download(relPath) {
   }
 }
 
-console.log("\nFetching Noodles sample media…\n");
+console.log("\nFetching In-Between The Cushions sample media…\n");
 
 let failed = 0;
 for (const clip of CLIPS) {

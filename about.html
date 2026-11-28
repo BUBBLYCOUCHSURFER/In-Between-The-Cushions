@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07070A">
+<title>About — Noodles</title>
+<meta name="description" content="What Noodles is, why the feed pays creators, and what this build actually is.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="about">
+
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+
+  <main class="main">
+    <div class="page">
+      <div class="wrap">
+        <div class="page-hero">
+          <p class="kicker">About</p>
+          <h1>Short video, paid properly.</h1>
+          <p class="lede mt-16">Noodles is a short-form video platform built on one bet: if the feed pays the people in it, better clips get made.</p>
+        </div>
+
+        <div class="grid grid-2 mt-32" style="gap:32px">
+          <div class="prose">
+            <h2 style="margin-top:0">The problem we started from</h2>
+            <p>Short-form video is the most efficient attention format of the last decade, and for most people making it, it pays nothing. Creators build audiences on one platform, then sell those audiences somewhere else — a course, a sponsorship, a link in bio. The relationship between "my clip got four million views" and "I got paid" is usually none.</p>
+            <p>Noodles flips the order. The views pool is the primary payout, not a bonus tier you unlock after a follower threshold. Tips go almost entirely to the creator. Brand deals are posted as briefs, not negotiated through six layers of agency.</p>
+
+            <h2>What we are not</h2>
+            <p>We are not a subscription funnel for a media company. We are not a place where an unboxing video is worth more than a dance because a brand paid more for it. And we are deliberately not chasing infinite length — a Noodles clip is vertical and short, because that is the format the behaviour already supports.</p>
+          </div>
+
+          <div>
+            <div class="card">
+              <h4 class="mb-16">The short version</h4>
+              <div class="flex-between small" style="padding:9px 0"><span class="muted">Format</span><span style="font-weight:700">Vertical 9:16 short-form</span></div>
+              <div class="flex-between small" style="padding:9px 0;border-top:1px solid var(--line)"><span class="muted">Payout streams</span><span style="font-weight:700">Views · Tips · Brand deals</span></div>
+              <div class="flex-between small" style="padding:9px 0;border-top:1px solid var(--line)"><span class="muted">Creator share (views)</span><span style="font-weight:700">55%</span></div>
+              <div class="flex-between small" style="padding:9px 0;border-top:1px solid var(--line)"><span class="muted">Creator share (tips)</span><span style="font-weight:700">92%</span></div>
+              <div class="flex-between small" style="padding:9px 0;border-top:1px solid var(--line)"><span class="muted">Payout minimum</span><span style="font-weight:700">$50 / month</span></div>
+              <div class="flex-between small" style="padding:9px 0;border-top:1px solid var(--line)"><span class="muted">Brand deals from</span><span style="font-weight:700">10K followers</span></div>
+            </div>
+
+            <div class="notice warn mt-16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.8" r="1" fill="currentColor" stroke="none"/></svg>
+              <span><strong>This is a demonstration build.</strong> The feed runs on sample stock footage, uploads stay in your browser, and every earnings number is seeded. There is no server and no payment processor, so nothing here can earn or pay out real money.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-32">
+          <h2 style="margin-bottom:16px">What we would need to ship this for real</h2>
+          <p class="muted small" style="max-width:66ch;margin-bottom:20px">Being straight about the gap between this demo and a live product, because the gap is the interesting part.</p>
+          <div class="grid grid-3">
+            <div class="card">
+              <h4 style="margin-bottom:8px;font-size:.95rem">Storage and streaming</h4>
+              <p class="small muted" style="margin:0">Object storage, transcoding to multiple bitrates, and a CDN. A 30-second 1080p clip is tens of megabytes; the feed is a bandwidth problem before it is anything else.</p>
+            </div>
+            <div class="card">
+              <h4 style="margin-bottom:8px;font-size:.95rem">Moderation</h4>
+              <p class="small muted" style="margin:0">Automated scanning plus human review, age gating, copyright detection and a fast takedown path. Uploads are the highest-risk surface a video product has.</p>
+            </div>
+            <div class="card">
+              <h4 style="margin-bottom:8px;font-size:.95rem">Payments and compliance</h4>
+              <p class="small muted" style="margin:0">A payout provider, identity verification for every earner, tax reporting by jurisdiction, and fraud checks on view counts before money moves.</p>
+            </div>
+            <div class="card">
+              <h4 style="margin-bottom:8px;font-size:.95rem">Accounts and auth</h4>
+              <p class="small muted" style="margin:0">Real identity, session handling, password reset, device management. Followers and likes have to be durable across devices.</p>
+            </div>
+            <div class="card">
+              <h4 style="margin-bottom:8px;font-size:.95rem">View qualification</h4>
+              <p class="small muted" style="margin:0">Server-side view counting with bot filtering. If the client reports views, the pool gets farmed in a weekend.</p>
+            </div>
+            <div class="card">
+              <h4 style="margin-bottom:8px;font-size:.95rem">Ranking</h4>
+              <p class="small muted" style="margin:0">A recommendation system that balances watch time, freshness and creator diversity — otherwise the same twenty accounts own every feed.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="band mt-32" style="border-radius:22px;padding:30px 24px">
+          <div class="flex-between flex-wrap gap-12">
+            <div>
+              <h3 style="font-size:1.15rem;margin-bottom:5px">Want to see the model?</h3>
+              <p class="small muted" style="margin:0">Every payout stream, threshold and share is on one page.</p>
+            </div>
+            <div class="flex gap-8 flex-wrap">
+              <a class="btn btn-primary btn-sm" href="earn.html">How creators earn</a>
+              <a class="btn btn-ghost btn-sm" href="contact.html">Contact</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<nav class="bottomnav" data-bottomnav aria-label="Primary"></nav>
+
+<script src="app.js"></script>
+</body>
+</html>

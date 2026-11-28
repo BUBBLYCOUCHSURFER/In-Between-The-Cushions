@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07070A">
+<title>Creator dashboard — Noodles</title>
+<meta name="description" content="Noodles creator earnings dashboard: views, watch time, RPM, estimated payout, tips received and a withdrawal panel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="dashboard">
+
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+
+  <main class="main">
+    <div class="page">
+      <div class="wrap">
+        <div class="flex-between flex-wrap" style="align-items:flex-start">
+          <div>
+            <p class="kicker">Creator dashboard</p>
+            <h1 style="font-size:clamp(1.9rem,5vw,2.9rem)">Earnings</h1>
+            <p class="lede mt-8" style="font-size:.98rem">Views, watch time and what those views are worth.</p>
+          </div>
+          <div class="flex gap-8 flex-wrap">
+            <a class="btn btn-ghost btn-sm" href="earn.html">How you earn</a>
+            <a class="btn btn-quiet btn-sm" href="upload.html">Post a video</a>
+          </div>
+        </div>
+
+        <div class="mt-24" data-dash>
+          <div class="card center" style="padding:40px 22px"><p class="muted small">Loading dashboard…</p></div>
+        </div>
+
+        <div class="grid grid-2 mt-24" style="gap:14px">
+          <div class="card">
+            <h4 style="margin-bottom:10px">RPM, plainly</h4>
+            <p class="small muted" style="line-height:1.62;margin:0">RPM is what you earn per 1,000 views before Noodles' share. We pay out 55% of the views pool; the rest funds hosting, moderation and payment fees. RPM moves with season, region and how long people actually watch.</p>
+          </div>
+          <div class="card">
+            <h4 style="margin-bottom:10px">Withdrawal rules</h4>
+            <ul class="small muted" style="line-height:1.62;margin:0;padding-left:18px">
+              <li>Minimum $50.00 balance</li>
+              <li>Paid on the 5th of each month</li>
+              <li>Identity verification required first</li>
+              <li>7-day hold on newly earned funds</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="notice warn mt-16">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.4 3.2 7.6 7.5 9 4.3-1.4 7.5-4.6 7.5-9V6z"/><path d="M12 9v4"/><circle cx="12" cy="16.5" r="1" fill="currentColor" stroke="none"/></svg>
+          <span><strong>No real money moves here.</strong> Every figure on this page is seeded demo data and the withdrawal button only updates this browser. A live payouts system needs a payment processor (Stripe Connect or similar), KYC/identity checks, tax reporting and a fraud pipeline.</span>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<nav class="bottomnav" data-bottomnav aria-label="Primary"></nav>
+
+<script src="app.js"></script>
+</body>
+</html>

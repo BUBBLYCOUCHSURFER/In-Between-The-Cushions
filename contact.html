@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07070A">
+<title>Contact — Noodles</title>
+<meta name="description" content="Contact the Noodles team about creators, brand deals, press or safety.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="contact">
+
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+
+  <main class="main">
+    <div class="page">
+      <div class="wrap-narrow">
+        <div class="page-hero">
+          <p class="kicker">Contact</p>
+          <h1>Talk to us.</h1>
+          <p class="lede mt-16">Creators, brand briefs, press, or a safety concern. Pick a topic so it reaches the right place.</p>
+        </div>
+
+        <div class="grid grid-2 mt-32" style="gap:26px;align-items:start">
+          <div>
+            <form data-contact-form novalidate>
+              <div class="field">
+                <label class="label" for="name">Your name</label>
+                <input class="input" id="name" name="name" type="text" placeholder="Ada Nwosu" autocomplete="name">
+              </div>
+
+              <div class="field">
+                <label class="label" for="email">Email</label>
+                <input class="input" id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email">
+              </div>
+
+              <div class="field">
+                <label class="label" for="topic">What is this about?</label>
+                <select class="select" id="topic" name="topic">
+                  <option value="creator">Creator support</option>
+                  <option value="brand">Brand deal / partnerships</option>
+                  <option value="press">Press</option>
+                  <option value="safety">Safety or content report</option>
+                  <option value="other">Something else</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="label" for="message">Message</label>
+                <textarea class="textarea" id="message" name="message" maxlength="1200" placeholder="Tell us what you need."></textarea>
+                <p class="hint">Up to 1,200 characters.</p>
+              </div>
+
+              <label class="checkline mb-16">
+                <input type="checkbox">
+                <span>I understand this form does not send anything and only saves to my browser.</span>
+              </label>
+
+              <button class="btn btn-primary btn-block" type="submit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 20 4l-6 16-3.2-6.8z"/></svg>
+                Send message
+              </button>
+            </form>
+
+            <div class="mt-16" data-contact-status></div>
+          </div>
+
+          <div>
+            <div class="card">
+              <h4 class="mb-16">Where things go</h4>
+              <div style="padding:10px 0;border-bottom:1px solid var(--line)">
+                <div class="small" style="font-weight:800">Creator support</div>
+                <p class="tiny muted" style="margin:3px 0 0">Payouts, verification, guideline appeals. Usually the slowest queue.</p>
+              </div>
+              <div style="padding:10px 0;border-bottom:1px solid var(--line)">
+                <div class="small" style="font-weight:800">Brand deals</div>
+                <p class="tiny muted" style="margin:3px 0 0">Briefs, rates, campaign timelines.</p>
+              </div>
+              <div style="padding:10px 0;border-bottom:1px solid var(--line)">
+                <div class="small" style="font-weight:800">Safety</div>
+                <p class="tiny muted" style="margin:3px 0 0">Content reports and urgent safety escalations. A live build would route this to a 24/7 queue.</p>
+              </div>
+              <div style="padding:10px 0">
+                <div class="small" style="font-weight:800">Press</div>
+                <p class="tiny muted" style="margin:3px 0 0">Statements, assets, interviews.</p>
+              </div>
+            </div>
+
+            <div class="notice warn mt-16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.8" r="1" fill="currentColor" stroke="none"/></svg>
+              <span><strong>This form has no backend.</strong> On submit it validates your input and saves it to this browser's localStorage. Nothing is transmitted, and no one receives it.</span>
+            </div>
+
+            <div class="card mt-16">
+              <h4 class="mb-16">Before you write</h4>
+              <p class="tiny muted" style="margin:0 0 12px;line-height:1.6">Most questions are already answered:</p>
+              <a class="row" href="earn.html" style="padding:9px 0"><span class="row-main"><span class="row-title" style="font-size:.86rem">How creators earn</span></span><span class="muted">→</span></a>
+              <a class="row" href="creator-program.html" style="padding:9px 0"><span class="row-main"><span class="row-title" style="font-size:.86rem">Creator Program tiers</span></span><span class="muted">→</span></a>
+              <a class="row" href="guidelines.html" style="padding:9px 0"><span class="row-main"><span class="row-title" style="font-size:.86rem">Community Guidelines</span></span><span class="muted">→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<nav class="bottomnav" data-bottomnav aria-label="Primary"></nav>
+
+<script src="app.js"></script>
+</body>
+</html>

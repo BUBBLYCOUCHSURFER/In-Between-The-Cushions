@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07070A">
+<title>Creator profile — Noodles</title>
+<meta name="description" content="A Noodles creator channel: avatar, bio, follower count, video grid, total views and est. earnings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="profile">
+
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+
+  <main class="main">
+    <div class="page">
+      <div class="wrap-narrow">
+        <div class="flex-between mb-16" style="margin-top:-6px">
+          <a class="btn btn-ghost btn-sm" href="feed.html">← Feed</a>
+          <a class="btn btn-ghost btn-sm" href="index.html">noodles<span style="color:var(--accent)">.</span></a>
+        </div>
+
+        <div data-profile>
+          <div class="card center" style="padding:44px 22px">
+            <p class="muted small">Loading channel…</p>
+          </div>
+        </div>
+
+        <div class="notice mt-24">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.8" r="1" fill="currentColor" stroke="none"/></svg>
+          <span>Follower counts, views and earnings on this page are <strong>seeded demo figures</strong>. Only your own uploads are real to this browser session.</span>
+        </div>
+
+        <div class="card mt-16">
+          <div class="flex-between">
+            <div>
+              <h4 style="margin-bottom:4px">Want your own channel?</h4>
+              <p class="tiny muted" style="margin:0">Switch to your profile and post a clip.</p>
+            </div>
+            <a class="btn btn-primary btn-sm" href="profile.html?id=you">Your channel</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<nav class="bottomnav" data-bottomnav aria-label="Primary"></nav>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07070A">
+<title>Upload — Noodles</title>
+<meta name="description" content="Upload a vertical video to Noodles: pick a file, add a caption, hashtags, a cover frame and visibility, then post it to your feed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="upload">
+
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+
+  <main class="main">
+    <div class="page">
+      <div class="wrap">
+        <div class="flex-between flex-wrap" style="align-items:flex-start">
+          <div>
+            <p class="kicker">Upload</p>
+            <h1 style="font-size:clamp(1.9rem,5vw,2.9rem)">Post a video</h1>
+            <p class="lede mt-8" style="font-size:.98rem">Vertical, 9:16. It goes straight to the top of your For You feed.</p>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="feed.html">Back to feed</a>
+        </div>
+
+        <div class="notice mt-24">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.8" r="1" fill="currentColor" stroke="none"/></svg>
+          <span><strong>Front-end only.</strong> Your video is stored in this browser (IndexedDB), not uploaded to a server. Clear your browser data and it is gone.</span>
+        </div>
+
+        <div class="upload-grid mt-24">
+
+          <!-- left: preview -->
+          <div>
+            <div class="phone-frame">
+              <video data-preview class="hide" playsinline muted loop></video>
+              <div data-placeholder style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px">
+                <div>
+                  <div class="drop-icon" style="margin-bottom:12px">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M7 4v16"/><path d="M17 4v16"/><path d="M2.5 12h19"/></svg>
+                  </div>
+                  <p class="small muted" style="margin:0">Your preview<br>appears here</p>
+                </div>
+              </div>
+            </div>
+            <p class="tiny muted mt-8" data-filename style="word-break:break-all">No file selected</p>
+
+            <div class="mt-16">
+              <span class="label">Cover frame</span>
+              <div class="cover-strip" data-cover-strip></div>
+              <p class="hint">Pick any frame to use as the thumbnail. Six frames are sampled from the clip.</p>
+            </div>
+          </div>
+
+          <!-- right: form -->
+          <div>
+            <div class="drop" data-drop role="button" tabindex="0" aria-label="Choose a video file">
+              <div class="drop-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 9 5-5 5 5"/><path d="M12 4v12"/></svg>
+              </div>
+              <p style="font-weight:800;margin:0 0 4px">Select video</p>
+              <p class="small muted" style="margin:0">Drag a file here or tap to browse · MP4, MOV, WebM · up to 120 MB</p>
+              <input type="file" accept="video/*" data-file class="hide" aria-hidden="true" tabindex="-1">
+            </div>
+
+            <div class="field mt-24">
+              <label class="label" for="caption">Caption</label>
+              <textarea class="textarea" id="caption" data-caption maxlength="300" placeholder="Say something about this clip…"></textarea>
+              <p class="hint">Up to 300 characters.</p>
+            </div>
+
+            <div class="field">
+              <span class="label">Hashtags</span>
+              <div class="tag-input-wrap" data-tags>
+                <input class="tag-entry" data-tag-entry type="text" placeholder="Type a tag and press Enter" aria-label="Add hashtag">
+              </div>
+              <p class="hint">Up to 8 tags. Spaces and punctuation are stripped.</p>
+            </div>
+
+            <div class="grid grid-2" style="gap:14px">
+              <div class="field" style="margin:0">
+                <label class="label" for="visibility">Visibility</label>
+                <select class="select" id="visibility" data-visibility>
+                  <option value="public">Public — anyone</option>
+                  <option value="followers">Followers only</option>
+                  <option value="private">Private — just you</option>
+                </select>
+              </div>
+              <div class="field" style="margin:0">
+                <span class="label">Sound</span>
+                <div class="input" style="color:var(--muted);font-size:.86rem">Original sound — yourchannel</div>
+              </div>
+            </div>
+
+            <div class="field mt-24">
+              <label class="checkline">
+                <input type="checkbox" checked>
+                <span>This video is mine and does not violate the <a href="guidelines.html" style="color:var(--accent);text-decoration:underline">Community Guidelines</a>.</span>
+              </label>
+            </div>
+
+            <button class="btn btn-primary btn-block" data-submit disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              Post to feed
+            </button>
+            <p class="small muted center mt-8" data-upload-status></p>
+
+            <div class="card card-tight mt-24">
+              <h4 style="margin-bottom:6px;font-size:.9rem">What happens on post</h4>
+              <p class="tiny muted" style="margin:0;line-height:1.6">The file is saved into this browser's IndexedDB, its metadata into localStorage, and you are sent to the feed with your clip pinned to the top. Nothing leaves your device.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<nav class="bottomnav" data-bottomnav aria-label="Primary"></nav>
+
+<script src="app.js"></script>
+</body>
+</html>

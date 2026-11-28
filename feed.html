@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07070A">
+<title>For You — Noodles</title>
+<meta name="description" content="A vertical short-form video feed where creators post videos and earn from views, tips and brand deals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="feed">
+
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+
+  <main class="main">
+    <div class="feed-topbar">
+      <div class="seg" data-seg role="tablist" aria-label="Feed mode">
+        <button type="button" class="is-on" data-mode="foryou" role="tab" aria-selected="true">For You</button>
+        <button type="button" data-mode="following" role="tab" aria-selected="false">Following</button>
+      </div>
+    </div>
+
+    <div class="feed" data-feed>
+      <div class="reel">
+        <div class="reel-scrim"></div>
+        <div class="reel-meta" style="bottom:120px">
+          <p class="reel-handle">Loading your feed…</p>
+          <p class="reel-cap">Pulling sample clips and anything you have posted in this browser.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<nav class="bottomnav" data-bottomnav aria-label="Primary"></nav>
+
+<script src="app.js"></script>
+</body>
+</html>

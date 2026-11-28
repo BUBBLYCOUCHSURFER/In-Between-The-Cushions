@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07070A">
+<title>Discover — Noodles</title>
+<meta name="description" content="Search Noodles, browse hashtag pages, trending sounds and creators.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="discover">
+
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+
+  <main class="main">
+    <div class="page">
+      <div class="wrap" data-discover>
+
+        <p class="kicker">Discover</p>
+        <h1 style="font-size:clamp(1.9rem,5vw,2.9rem)">Find your next obsession</h1>
+
+        <div class="searchbar mt-24">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          <input type="search" data-search-input placeholder="Search videos, creators, #hashtags" aria-label="Search">
+        </div>
+
+        <div class="chip-row">
+          <button class="chip" type="button" data-quick="dance">#dance</button>
+          <button class="chip" type="button" data-quick="baking">#baking</button>
+          <button class="chip" type="button" data-quick="latenight">#latenight</button>
+          <button class="chip" type="button" data-quick="cyberpunk">#cyberpunk</button>
+          <button class="chip" type="button" data-quick="skate">#skate</button>
+        </div>
+
+        <div class="flex-between mt-32 mb-16">
+          <h2 style="font-size:1.24rem" data-results-title>Trending now</h2>
+          <a class="small muted" href="feed.html">Open feed →</a>
+        </div>
+        <div data-results></div>
+
+        <div class="mt-32">
+          <h2 style="font-size:1.24rem;margin-bottom:6px">Trending sounds</h2>
+          <p class="muted small" style="margin-bottom:8px">What the feed is dancing to this week.</p>
+          <div data-sounds></div>
+        </div>
+
+        <div class="mt-32">
+          <h2 style="font-size:1.24rem;margin-bottom:14px">Hashtags worth a look</h2>
+          <div class="chip-row" data-tags-cloud style="margin-top:0"></div>
+        </div>
+
+        <div class="mt-32">
+          <h2 style="font-size:1.24rem;margin-bottom:8px">Creators to follow</h2>
+          <p class="muted small" style="margin-bottom:8px">Follow anyone here and their posts appear in your Following feed.</p>
+          <div data-creators></div>
+        </div>
+
+        <div class="band mt-32" style="border-radius:22px;padding:26px 22px">
+          <div class="flex-between flex-wrap gap-12">
+            <div>
+              <h3 style="font-size:1.06rem;margin-bottom:5px">Create instead of scrolling</h3>
+              <p class="tiny muted" style="margin:0">Post a clip and it lands at the top of For You.</p>
+            </div>
+            <a class="btn btn-primary btn-sm" href="upload.html">Upload</a>
+          </div>
+        </div>
+
+        <p class="tiny muted mt-24">All creators, sounds and view counts on this page are seeded demo data. Your own uploads appear in search results for real.</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<nav class="bottomnav" data-bottomnav aria-label="Primary"></nav>
+
+<script src="app.js"></script>
+</body>
+</html>

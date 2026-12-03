@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizePayhipEvent } from '../local/payhip.mjs';
-import { buildSnapshot, diffSnapshots, formatDigest } from '../local/digest.mjs';
+import { normalizePayhipEvent } from './payhip.mjs';
+import { buildSnapshot, diffSnapshots, formatDigest } from './digest.mjs';
 
 const paid = (id, price, items = []) => normalizePayhipEvent({
   type: 'paid', id, price, payhip_fee: 60, stripe_fee: 40, date: 1700000000, items,

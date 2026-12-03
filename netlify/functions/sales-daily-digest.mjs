@@ -15,8 +15,8 @@ const FORM_NAME = 'sales-alert';
 const SNAPSHOT_KEY = 'alert-state/last-snapshot.json';
 const ALERT_KEY = 'alert-state/last-alert.json';
 
-// 15:00 UTC = 8:00 AM America/Phoenix (MST year-round; Phoenix has no DST).
-export const config = { schedule: '0 15 * * *' };
+// 9:00 AM America/Phoenix (MST year-round; Phoenix has no DST). UTC equivalent: 16:00 UTC = '0 16 * * *'.
+export const config = { schedule: '0 9 * * * America/Phoenix' };
 
 export default async () => {
   const store = getStore('payhip-events', { consistency: 'strong' });

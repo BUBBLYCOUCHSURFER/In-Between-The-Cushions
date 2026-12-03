@@ -1,5 +1,6 @@
 import { getStore } from '@netlify/blobs';
 import {
+  buildSalesReport,
   normalizePayhipEvent,
   verifyPayhipSignature,
 } from '../../local/payhip.mjs';
@@ -14,12 +15,63 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), {
 });
 
 export default async (request) => {
-  if (request.method === 'GET') {
-    return json({ status: 'online', service: 'In-Between The Cushions Payhip receiver' });
+  const url = new URL(request.url);
+  const apiKey = process.env.PAYHIP_API_KEY;
+
+  // Signed cleanup: removes one event from Netlify Blobs. Same signature check
+  // as every other privileged mode; test data can be removed without support.
+  if (request.method === 'DELETE') {
+    if (!apiKey) return json({ error: 'Webhook is not configured' }, 503);
+    if (!verifyPayhipSignature(request.headers.get('x-payhip-signature'), apiKey)) {
+      return json({ error: 'Unauthorized' }, 401);
+    }
+    const eventKey = url.searchParams.get('key');
+    if (!eventKey) return json({ error: 'Missing event key' }, 400);
+    try {
+      const store = getStore('payhip-events');
+      await store.delete(`events/${encodeURIComponent(eventKey)}`);
+      return json({ deleted: eventKey });
+    } catch {
+      return json({ error: 'Delete failed; please retry' }, 500);
+    }
   }
+
+  if (request.method === 'GET') {
+    if (!url.searchParams.has('report')) {
+      return json({ status: 'online', service: 'In-Between The Cushions Payhip receiver' });
+    }
+
+    // Sales report for the store manager. Same signature check as incoming
+    // webhooks: only a caller that can prove it holds the API key may read it.
+    if (!apiKey) return json({ error: 'Webhook is not configured' }, 503);
+    if (!verifyPayhipSignature(request.headers.get('x-payhip-signature'), apiKey)) {
+      return json({ error: 'Unauthorized' }, 401);
+    }
+
+    try {
+      const store = getStore('payhip-events');
+      const events = [];
+      for await (const blob of store.list({ prefix: 'events/', paginate: true })) {
+        const key = typeof blob === 'string' ? blob : (blob && blob.key);
+        if (!key) continue;
+        const fullKey = key.startsWith('events/') ? key : `events/${key}`;
+        const event = await store.get(fullKey, { type: 'json', consistency: 'strong' });
+        if (event) events.push(event);
+      }
+      return json({
+        status: 'ok',
+        service: 'In-Between The Cushions Payhip receiver',
+        generatedAt: new Date().toISOString(),
+        report: buildSalesReport(events),
+      });
+    } catch {
+      // Non-2xx so a caller retries instead of reading a stale or empty report.
+      return json({ error: 'Report failed; please retry' }, 500);
+    }
+  }
+
   if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
 
-  const apiKey = process.env.PAYHIP_API_KEY;
   if (!apiKey) return json({ error: 'Webhook is not configured' }, 503);
 
   const contentLength = Number(request.headers.get('content-length') || 0);

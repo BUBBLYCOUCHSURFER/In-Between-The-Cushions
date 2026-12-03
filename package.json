@@ -2,7 +2,7 @@
   "name": "in-between-the-cushions",
   "version": "1.1.0",
   "private": true,
-  "description": "In-Between The Cushions — a 12-page short-form video platform demo. Vertical scroll-snap feed, For You / Following, client-side uploads, creator earnings dashboard.",
+  "description": "In-Between The Cushions \u2014 a 12-page short-form video platform demo. Vertical scroll-snap feed, For You / Following, client-side uploads, creator earnings dashboard.",
   "keywords": [
     "short-form-video",
     "demo",
@@ -15,7 +15,8 @@
     "start": "node serve.mjs",
     "dev": "node serve.mjs",
     "check": "node scripts/check-site.mjs",
-    "check:links": "node scripts/check-site.mjs --external"
+    "check:links": "node scripts/check-site.mjs --external",
+    "test": "node --test local/"
   },
   "engines": {
     "node": ">=18"
